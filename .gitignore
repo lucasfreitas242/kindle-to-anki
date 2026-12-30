@@ -1,0 +1,18 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local environment & runtime data (contains DB and Amazon session cookies)
+.env
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

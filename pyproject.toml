@@ -1,0 +1,38 @@
+[project]
+name = "kindle-to-anki"
+version = "0.1.0"
+description = "Pipeline to ingest Kindle highlights & notes into SQLite for downstream Anki card generation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.12.3",
+    "playwright>=1.49.0",
+    "pydantic-settings>=2.6.0",
+    "rich>=13.9.0",
+    "sqlalchemy>=2.0.36",
+    "typer>=0.15.0",
+]
+
+[project.scripts]
+kindle-to-anki = "kindle_to_anki.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kindle_to_anki"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
